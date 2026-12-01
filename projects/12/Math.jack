@@ -2,46 +2,132 @@
 // and the book "The Elements of Computing Systems"
 // by Nisan and Schocken, MIT Press.
 // File name: projects/12/Math.jack
-
 /**
- * A library of commonly used mathematical functions.
- * Note: Jack compilers implement multiplication and division using OS method calls.
+ *  A library of commonly used mathematical functions.
+ *  All functions runs in O(n), where n is the number of bits used
+ *  for representing a two's complement integer value (16 in the Hack computer). 
+ *  Note: Jack compilers implement multiplication and division
+ *  using calls to OS functions in this class.
  */
 class Math {
+    static int n;             // Number of bits used for representing a two's complement integer
+    static Array powersOfTwo; // Stores 2^0, 2^1, 2^2,..., 2^(n-1)
+    static int divideHelper;
 
-    /** Initializes the library. */
+    // Initializes the Math library.
     function void init() {
-    }
-
-    /** Returns the absolute value of x. */
-    function int abs(int x) {
+        var int i, y;
+        let n = 16;
+        let powersOfTwo = Array.new(n);
+        let i = 0;
+        let y = 1;
+        while(i < n){
+            let powersOfTwo[i] = y;
+            let y = y + y;
+            let i = i + 1;
+        }
+        return;
     }
 
     /** Returns the product of x and y. 
-     *  When a Jack compiler detects the multiplication operator '*' in the 
-     *  program's code, it handles it by invoking this method. In other words,
-     *  the Jack expressions x*y and multiply(x,y) return the same value.
-     */
+     *  When a Jack compiler detects the multiplication operator '*'
+     *  in an expression, it handles it by invoking this method. 
+     *  Thus, in Jack, x * y and Math.multiply(x,y) return the same value. */
     function int multiply(int x, int y) {
+        var int shiftedX, sum, i;
+        let shiftedX = x;
+        let sum = 0;
+        let i = 0;
+        while(i < n){
+            if(~((powersOfTwo[i] & y) = 0)){
+                let sum = sum + shiftedX;
+            }
+            let shiftedX = shiftedX + shiftedX;
+            let i = i + 1;
+        }
+        return sum;
     }
 
-    /** Returns the integer part of x/y.
-     *  When a Jack compiler detects the multiplication operator '/' in the 
-     *  program's code, it handles it by invoking this method. In other words,
-     *  the Jack expressions x/y and divide(x,y) return the same value.
-     */
+    function int innerDivide(int x, int y) {
+        var int q;
+        if((y > x) | (y < 0)){
+            return 0;
+        }
+        let q = Math.innerDivide(x, y + y);
+        if((x - divideHelper) < y){
+            return q + q;
+        }else {
+            let divideHelper = divideHelper + y;
+            return q + q + 1;
+        }
+    }
+    /** Returns the integer part of x / y.
+     *  When a Jack compiler detects the division operator '/'
+     *  an an expression, it handles it by invoking this method.
+     *  Thus, x/y and Math.divide(x,y) return the same value. */
     function int divide(int x, int y) {
+        var int sign;
+        let divideHelper = 0;
+        if(y < 0){
+            if(x < 0){
+                let sign = 0;
+            } else{
+                let sign = -1;
+            }
+        }
+        if(x < 0){
+            if(y < 0){
+                let sign = 0;
+            } else{
+                let sign = -1;
+            }
+        }
+        let x = Math.abs(x);
+        let y = Math.abs(y);
+        if(sign){
+            return -(Math.innerDivide(x, y));
+        }
+        return Math.innerDivide(x, y);
     }
 
     /** Returns the integer part of the square root of x. */
     function int sqrt(int x) {
+        var int y, j, square;
+        let y = 0;
+        let j = Math.divide(n, 2) - 1;
+        while(j > -1) {
+            let square = Math.multiply(y + powersOfTwo[j], y + powersOfTwo[j]);
+            if(~(square > x) & (square > 0)){
+                let y = y + powersOfTwo[j];
+            }
+            let j = j - 1;
+        }
+        return y;
     }
 
-    /** Returns the greater number. */
+    /** Returns the greater value. */
     function int max(int a, int b) {
+        if(a > b){
+            return a;
+        } else {
+            return b;
+        }
     }
 
-    /** Returns the smaller number. */
+    /** Returns the smaller value. */
     function int min(int a, int b) {
+        if(a < b){
+            return a;
+        } else {
+            return b;
+        }
+    }
+
+    /** Returns the absolute value of x. */
+    function int abs(int x) {
+        if(x > -1){
+            return x;
+        }
+        return -x;
     }
 }

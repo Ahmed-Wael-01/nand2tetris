@@ -2,7 +2,6 @@
 // and the book "The Elements of Computing Systems"
 // by Nisan and Schocken, MIT Press.
 // File name: projects/12/String.jack
-
 /**
  * Represents character strings. In addition for constructing and disposing
  * strings, the class features methods for getting and setting individual
@@ -11,54 +10,127 @@
  * string-oriented operations.
  */
 class String {
+    field Array str;
+    field int len;
+    field int max;
 
     /** constructs a new empty string with a maximum length of maxLength
      *  and initial length of 0. */
     constructor String new(int maxLength) {
+        let str = Array.new(Math.max(maxLength, 1));
+        let len = 0;
+        let max = maxLength;
+        return this;
     }
 
     /** Disposes this string. */
     method void dispose() {
+        do Memory.deAlloc(str);
+        do Memory.deAlloc(this);
+        return;
     }
 
     /** Returns the current length of this string. */
     method int length() {
+        return len;
     }
 
     /** Returns the character at the j-th location of this string. */
     method char charAt(int j) {
+        return str[j];
     }
 
     /** Sets the character at the j-th location of this string to c. */
     method void setCharAt(int j, char c) {
+        let str[j] = c;
+        return;
     }
 
     /** Appends c to this string's end and returns this string. */
     method String appendChar(char c) {
+        if (len < max){
+            let str[len] = c;
+            let len = len + 1;
+        }
+        return this;
     }
 
     /** Erases the last character from this string. */
     method void eraseLastChar() {
+        if(len = 0){
+            return;
+        }
+        let len = len - 1;
+        return;
     }
 
     /** Returns the integer value of this string, 
      *  until a non-digit character is detected. */
     method int intValue() {
+        var int val, i, d, sign;
+        let i = 0;
+        let val = 0;
+        let sign = 0;
+        if(str[i] = 45){
+            let sign = -1;
+            let i = i + 1;
+        }
+        while(i < len){
+            if((str[i] > 47) & (str[i] < 58)){
+                let d = str[i] - 48;
+                let val = Math.multiply(val, 10) + d;
+            } else {
+                if(sign){
+                    return -val;
+                }
+                return val;
+            }
+            let i = i + 1;
+        }
+        if(sign){
+            return -val;
+        }
+        return val;
+    }
+
+    method void intHelper(int val){
+        var int lastDigit;
+        var char c;
+        let lastDigit = val - Math.multiply(Math.divide(val, 10), 10);
+        let c = lastDigit + 48;
+        if(val < 10){
+            do appendChar(c);
+            return;
+        } else {
+            do intHelper(Math.divide(val, 10));
+            do appendChar(c);
+            return;
+        }
     }
 
     /** Sets this string to hold a representation of the given value. */
     method void setInt(int val) {
+        let len = 0;
+        if(val < 0){
+            do appendChar(45);
+            let val = Math.abs(val);
+        }
+        do intHelper(val);
+        return;
     }
 
     /** Returns the new line character. */
     function char newLine() {
+        return 128;
     }
 
     /** Returns the backspace character. */
     function char backSpace() {
+        return 129;
     }
 
     /** Returns the double quote (") character. */
     function char doubleQuote() {
+        return 34;
     }
 }

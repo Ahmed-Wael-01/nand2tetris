@@ -1,0 +1,164 @@
+class Game{
+    field Ship ship;
+    field Array bullets;
+    field Array enemies;
+    field Array spawns;
+    field int counter;
+    field int score;
+    field int hp;
+    field int lastKey;
+
+    constructor Game new() {
+        let ship = Ship.new();
+        let bullets = Array.new(3);
+        let enemies = Array.new(2);
+        let spawns = Array.new(5);
+
+        let bullets[0] = Bullet.new();
+        let bullets[1] = Bullet.new();
+        let bullets[2] = Bullet.new();
+        
+        let counter = 0;
+
+        let spawns[0] = 10;
+        let spawns[1] = 440;
+        let spawns[2] = 300;
+        let spawns[3] = 150;
+        let spawns[4] = 90;
+
+
+        let enemies[0] = Enemy.new(spawns[0]);
+        let enemies[1] = Enemy.new(spawns[1]);
+
+        let lastKey = 0;
+
+        let score = 0;
+        let hp = 5;
+        do Screen.drawLine(0, 230, 511, 230);
+        do Output.moveCursor(21, 0);
+        do Output.printString("Score: ");
+        do Output.printInt(score);
+        do Output.moveCursor(21, 50);
+        do Output.printString("Health: ");
+        do Output.printInt(hp);
+        return this;
+    }
+
+    method void updateHP(int newHP) {
+        let hp = newHP;
+        do Output.moveCursor(21, 50);
+        do Output.printString("Health: ");
+        do Output.printInt(hp);
+        return;
+    }
+
+    method void updateScore(int newScore) {
+        let score = newScore;
+        do Output.moveCursor(21, 0);
+        do Output.printString("Score: ");
+        do Output.printInt(score);
+        return;
+    }
+
+    method void hitDetect(Bullet b) {
+        var Enemy enemy;
+        var int i;
+        let i = 0;
+        while(i < 2){
+            let enemy = enemies[i];
+            if(((b.getX() + 2) > enemy.getX()) & (b.getX() < (enemy.getX() + 24)) & ((b.getY() + 6) > enemy.getY()) & (b.getY() < (enemy.getY() + 12))){
+                do b.deactivate();
+                do enemy.respawn(spawns[counter]);
+                do updateScore(score + 1);
+                return;
+            }
+            let i = i + 1;
+        }
+        return;
+    }
+
+    method void play() {
+        var int key, con, i;
+        var Bullet bullet;
+        var Enemy enemy;
+        let con = true;
+        while (con) {
+            let key = Keyboard.keyPressed();
+            do Sys.wait(50);
+            if((key = 130) | (key = 132)){
+                do ship.move(key);
+            }
+            if((key = 113) | (key = 81)){
+                let con = false;
+            }
+            if((key = 32) & ~(lastKey = 32)){
+                let i = 0;
+                while(i < 3){
+                    let bullet = bullets[i];
+                    if(bullet.isActive() = false){
+                        do bullet.fire(ship.getX());
+                        let i = 3;
+                    }
+                    let i = i + 1;
+                }
+            }
+
+            let i = 0;
+            while(i < 2){
+                let enemy = enemies[i];
+                if(enemy.move()){
+                    do enemy.respawn(spawns[counter]);
+                    do updateHP(hp - 1);
+                    if(hp < 1){
+                        do Output.moveCursor(10, 27);
+                        do Output.printString("GAME OVER!");
+                        let con = false;
+                    }
+                }
+                let i = i + 1;
+            }
+
+            let i = 0;
+            while(i < 3){
+                let bullet = bullets[i];
+                do bullet.move();
+                if(bullet.isActive()){
+                do hitDetect(bullet);
+                }
+                let i = i + 1;
+            }
+            
+            let lastKey = key;
+            if(counter < 4){
+                let counter = counter + 1;
+            } else {
+                let counter = 0;
+            }
+        }
+        return;
+    }
+
+    method void dispose() {
+        var int i;
+        var Bullet bullet;
+        var Enemy enemy;
+        do ship.dispose();
+        let i = 0;
+        while(i < 3){
+            let bullet = bullets[i];
+            do bullet.dispose();
+            let i = i + 1;
+        }
+        do bullets.dispose();
+        let i = 0;
+        while(i < 2){
+            let enemy = enemies[i];
+            do enemy.dispose();
+            let i = i + 1;
+        }
+        do enemies.dispose();
+        do spawns.dispose();
+        do Memory.deAlloc(this);
+        return;
+    }
+}

@@ -2,7 +2,6 @@
 // and the book "The Elements of Computing Systems"
 // by Nisan and Schocken, MIT Press.
 // File name: projects/12/Output.jack
-
 /**
  * A library of functions for writing text on the screen.
  * The Hack physical screen consists of 512 rows of 256 pixels each.
@@ -17,10 +16,22 @@
 class Output {
 
     // Character map for displaying characters
-    static Array charMaps; 
+    static Array charMaps;
+    static int screenStart;
+    static int colSize;
+    static int rowSize;
+    static int cursorRow;
+    static int cursorCol;
 
     /** Initializes the screen, and locates the cursor at the screen's top-left. */
     function void init() {
+        let colSize = 8;
+        let rowSize = 11;
+        let screenStart = 16384;
+        let cursorCol = 0;
+        let cursorRow = 0;
+        do Output.initMap();
+        return;
     }
 
     // Initializes the character map array
@@ -71,7 +82,7 @@ class Output {
         do Output.create(64,30,51,51,59,59,59,27,3,30,0,0);  // @
         do Output.create(63,30,51,51,24,12,12,0,12,12,0,0);  // ?
 
-        do Output.create(65,0,0,0,0,0,0,0,0,0,0,0);          // A ** TO BE FILLED **
+        do Output.create(65,8,28,62,34,34,62,54,54,54,0,0);          // A ** TO BE FILLED **
         do Output.create(66,31,51,51,51,31,51,51,51,31,0,0); // B
         do Output.create(67,28,54,35,3,3,3,35,54,28,0,0);    // C
         do Output.create(68,15,27,51,51,51,51,51,27,15,0,0); // D
@@ -176,28 +187,93 @@ class Output {
     /** Moves the cursor to the j-th column of the i-th row,
      *  and erases the character displayed there. */
     function void moveCursor(int i, int j) {
+        let cursorCol = j;
+        let cursorRow = i;
+        return;
     }
 
     /** Displays the given character at the cursor location,
      *  and advances the cursor one column forward. */
     function void printChar(char c) {
+        var Array bitM;
+        var int i, address, orig, val;
+        let i = 0;
+        let bitM = Output.getMap(c);
+        while (i < 11){
+            let address = (screenStart + Math.multiply(32, (Math.multiply(cursorRow, 11) + i)) + Math.divide(cursorCol, 2));
+            let orig = Memory.peek(address);
+            if((cursorCol & 1) = 0){
+                let val = ~255 & orig;
+                let val = val | bitM[i];
+            } else{
+                let val = 255 & orig;
+                let val = val | Math.multiply(bitM[i], 256);
+            }
+            do Memory.poke(address, val);
+            let i = i + 1;
+        }
+        if(cursorCol < 63){
+            do Output.moveCursor(cursorRow, cursorCol + 1);
+        } else{
+            if(cursorRow = 22){
+                let cursorRow = 0;
+                do Output.moveCursor(cursorRow, 0);
+                return;
+            }
+            do Output.moveCursor(cursorRow + 1, 0);
+        }
+        return;
     }
 
     /** displays the given string starting at the cursor location,
      *  and advances the cursor appropriately. */
     function void printString(String s) {
+        var int i, len;
+        let i = 0;
+        let len = s.length();
+        while (i < len) {
+            do Output.printChar(s.charAt(i));
+            let i = i + 1;
+        }
+        return;
     }
 
     /** Displays the given integer starting at the cursor location,
      *  and advances the cursor appropriately. */
     function void printInt(int i) {
+        var String str;
+        let str = String.new(6);
+        do str.setInt(i);
+        do Output.printString(str);
+        do str.dispose();
+        return;
     }
 
     /** Advances the cursor to the beginning of the next line. */
     function void println() {
+            if(cursorRow = 22){
+                let cursorRow = 0;
+                do Output.moveCursor(cursorRow, 0);
+                return;
+            }
+            do Output.moveCursor(cursorRow + 1, 0);
+        return;
     }
 
     /** Moves the cursor one column back. */
     function void backSpace() {
+        if((cursorRow = 0) & (cursorCol = 0)){
+            return;
+        }
+        if(cursorCol = 0){
+            do Output.moveCursor(cursorRow - 1, 63);
+            do Output.printChar(32);
+            do Output.moveCursor(cursorRow - 1, 63);
+        } else{
+        do Output.moveCursor(cursorRow, cursorCol - 1);
+        do Output.printChar(32);
+        do Output.moveCursor(cursorRow, cursorCol - 1);
+        }
+        return;
     }
 }

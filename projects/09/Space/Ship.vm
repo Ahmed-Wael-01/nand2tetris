@@ -1,0 +1,224 @@
+function Ship.new 0
+push constant 1
+call Memory.alloc 1
+pop pointer 0
+push constant 246
+pop this 0
+push pointer 0
+call Ship.draw 1
+pop temp 0
+push pointer 0
+return
+function Ship.draw 0
+push argument 0
+pop pointer 0
+push constant 1
+neg
+call Screen.setColor 1
+pop temp 0
+push this 0
+push constant 2
+add
+push constant 213
+push this 0
+push constant 6
+add
+push constant 217
+call Screen.drawRectangle 4
+pop temp 0
+push this 0
+push constant 13
+add
+push constant 213
+push this 0
+push constant 17
+add
+push constant 217
+call Screen.drawRectangle 4
+pop temp 0
+push this 0
+push constant 7
+add
+push constant 214
+push this 0
+push constant 12
+add
+push constant 216
+call Screen.drawRectangle 4
+pop temp 0
+push this 0
+push constant 9
+add
+push constant 211
+push this 0
+push constant 10
+add
+push constant 215
+call Screen.drawRectangle 4
+pop temp 0
+push this 0
+push constant 3
+add
+push constant 212
+push this 0
+push constant 5
+add
+push constant 212
+call Screen.drawLine 4
+pop temp 0
+push this 0
+push constant 14
+add
+push constant 212
+push this 0
+push constant 16
+add
+push constant 212
+call Screen.drawLine 4
+pop temp 0
+push this 0
+push constant 3
+add
+push constant 218
+push this 0
+push constant 5
+add
+push constant 218
+call Screen.drawLine 4
+pop temp 0
+push this 0
+push constant 14
+add
+push constant 218
+push this 0
+push constant 16
+add
+push constant 218
+call Screen.drawLine 4
+pop temp 0
+push this 0
+push constant 8
+add
+push constant 217
+push this 0
+push constant 11
+add
+push constant 217
+call Screen.drawLine 4
+pop temp 0
+push this 0
+push constant 9
+add
+push constant 218
+push this 0
+push constant 10
+add
+push constant 218
+call Screen.drawLine 4
+pop temp 0
+push this 0
+push constant 8
+add
+push constant 212
+push this 0
+push constant 11
+add
+push constant 212
+call Screen.drawLine 4
+pop temp 0
+push this 0
+push constant 4
+add
+push constant 219
+call Screen.drawPixel 2
+pop temp 0
+push this 0
+push constant 15
+add
+push constant 219
+call Screen.drawPixel 2
+pop temp 0
+push constant 0
+return
+function Ship.erase 0
+push argument 0
+pop pointer 0
+push constant 0
+call Screen.setColor 1
+pop temp 0
+push this 0
+push constant 210
+push this 0
+push constant 19
+add
+push constant 219
+call Screen.drawRectangle 4
+pop temp 0
+push constant 0
+return
+function Ship.move 0
+push argument 0
+pop pointer 0
+push argument 1
+push constant 130
+eq
+not
+if-goto L1
+push this 0
+push constant 4
+lt
+not
+if-goto L3
+push constant 0
+return
+label L3
+push pointer 0
+call Ship.erase 1
+pop temp 0
+push this 0
+push constant 4
+sub
+pop this 0
+push pointer 0
+call Ship.draw 1
+pop temp 0
+label L1
+push argument 1
+push constant 132
+eq
+not
+if-goto L5
+push this 0
+push constant 488
+gt
+not
+if-goto L7
+push constant 0
+return
+label L7
+push pointer 0
+call Ship.erase 1
+pop temp 0
+push this 0
+push constant 4
+add
+pop this 0
+push pointer 0
+call Ship.draw 1
+pop temp 0
+label L5
+push constant 0
+return
+function Ship.getX 0
+push argument 0
+pop pointer 0
+push this 0
+return
+function Ship.dispose 0
+push argument 0
+pop pointer 0
+push pointer 0
+call Memory.deAlloc 1
+pop temp 0
+push constant 0
+return

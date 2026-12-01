@@ -1,0 +1,68 @@
+class Bullet {
+    field int x;
+    field int y;
+    field boolean active;
+
+    constructor Bullet new() {
+        let active = false;
+        return this;
+    }
+
+    method void draw() {
+        do Screen.setColor(true);
+        do Screen.drawRectangle(x, y, x + 1, y + 5);
+        return;
+    }
+
+    method void erase() {
+        do Screen.setColor(false);
+        do Screen.drawRectangle(x, y, x + 1, y + 5);
+        return;
+    }
+
+    method boolean isActive() {
+        return active;
+    }
+
+    method void deactivate() {
+        let active = false;
+        do erase();
+        return;
+    }
+
+    method int getX() {
+        
+        return x;
+    }
+
+    method int getY() {
+        
+        return y;
+    }
+
+    method void fire(int shipX) {
+        let x = shipX + 9;
+        let y = 204;
+        let active = true;
+        return;
+    }
+
+    method void move() {
+        if(active){
+            if(y < 4){
+                do erase();
+                let active = false;
+                return;
+            }
+            do erase();
+            let y = y - 3;
+            do draw();
+        }
+        return;
+    }
+
+    method void dispose() {
+        do Memory.deAlloc(this);
+        return;
+    }
+}

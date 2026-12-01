@@ -1,0 +1,14 @@
+class Main{
+    function void main(){
+        var Game game;
+        do Output.moveCursor(10, 21);
+        do Output.printString("Press any key to start");
+        while(Keyboard.keyPressed() = 0){}
+        while(~(Keyboard.keyPressed() = 0)){}
+        do Screen.clearScreen();
+        let game = Game.new();
+        do game.play();
+        do game.dispose();
+        return;
+    }
+}

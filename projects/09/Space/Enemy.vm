@@ -1,0 +1,324 @@
+function Enemy.new 0
+push constant 3
+call Memory.alloc 1
+pop pointer 0
+push argument 0
+pop this 0
+push constant 0
+pop this 1
+push constant 1
+neg
+pop this 2
+push pointer 0
+return
+function Enemy.move 0
+push argument 0
+pop pointer 0
+push this 0
+push constant 2
+lt
+push this 0
+push constant 487
+gt
+or
+not
+if-goto L1
+push this 2
+not
+pop this 2
+label L1
+push this 1
+push constant 217
+gt
+not
+if-goto L3
+push constant 1
+neg
+return
+label L3
+push this 2
+not
+if-goto L5
+push pointer 0
+call Enemy.erase 1
+pop temp 0
+push this 0
+push constant 2
+sub
+pop this 0
+push this 1
+push constant 1
+add
+pop this 1
+push pointer 0
+call Enemy.draw 1
+pop temp 0
+goto L6
+label L5
+push pointer 0
+call Enemy.erase 1
+pop temp 0
+push this 0
+push constant 2
+add
+pop this 0
+push this 1
+push constant 1
+add
+pop this 1
+push pointer 0
+call Enemy.draw 1
+pop temp 0
+label L6
+push constant 0
+return
+function Enemy.draw 0
+push argument 0
+pop pointer 0
+push constant 1
+neg
+call Screen.setColor 1
+pop temp 0
+push this 0
+push constant 1
+add
+push this 1
+push constant 6
+add
+push this 0
+push constant 2
+add
+push this 1
+push constant 10
+add
+call Screen.drawRectangle 4
+pop temp 0
+push this 0
+push constant 21
+add
+push this 1
+push constant 6
+add
+push this 0
+push constant 22
+add
+push this 1
+push constant 10
+add
+call Screen.drawRectangle 4
+pop temp 0
+push this 0
+push constant 3
+add
+push this 1
+push constant 4
+add
+push this 0
+push constant 4
+add
+push this 1
+push constant 7
+add
+call Screen.drawRectangle 4
+pop temp 0
+push this 0
+push constant 19
+add
+push this 1
+push constant 4
+add
+push this 0
+push constant 20
+add
+push this 1
+push constant 7
+add
+call Screen.drawRectangle 4
+pop temp 0
+push this 0
+push constant 5
+add
+push this 1
+push constant 2
+add
+push this 0
+push constant 6
+add
+push this 1
+push constant 10
+add
+call Screen.drawRectangle 4
+pop temp 0
+push this 0
+push constant 17
+add
+push this 1
+push constant 2
+add
+push this 0
+push constant 18
+add
+push this 1
+push constant 10
+add
+call Screen.drawRectangle 4
+pop temp 0
+push this 0
+push constant 7
+add
+push this 1
+push constant 2
+add
+push this 0
+push constant 16
+add
+push this 1
+push constant 3
+add
+call Screen.drawRectangle 4
+pop temp 0
+push this 0
+push constant 7
+add
+push this 1
+push constant 6
+add
+push this 0
+push constant 16
+add
+push this 1
+push constant 9
+add
+call Screen.drawRectangle 4
+pop temp 0
+push this 0
+push constant 9
+add
+push this 1
+push constant 4
+add
+push this 0
+push constant 14
+add
+push this 1
+push constant 5
+add
+call Screen.drawRectangle 4
+pop temp 0
+push this 0
+push constant 6
+add
+push this 1
+push constant 11
+add
+push this 0
+push constant 10
+add
+push this 1
+push constant 11
+add
+call Screen.drawLine 4
+pop temp 0
+push this 0
+push constant 13
+add
+push this 1
+push constant 11
+add
+push this 0
+push constant 17
+add
+push this 1
+push constant 11
+add
+call Screen.drawLine 4
+pop temp 0
+push this 0
+push constant 6
+add
+push this 1
+push this 0
+push constant 7
+add
+push this 1
+call Screen.drawLine 4
+pop temp 0
+push this 0
+push constant 16
+add
+push this 1
+push this 0
+push constant 17
+add
+push this 1
+call Screen.drawLine 4
+pop temp 0
+push this 0
+push constant 8
+add
+push this 1
+push constant 1
+add
+call Screen.drawPixel 2
+pop temp 0
+push this 0
+push constant 15
+add
+push this 1
+push constant 1
+add
+call Screen.drawPixel 2
+pop temp 0
+push constant 0
+return
+function Enemy.erase 0
+push argument 0
+pop pointer 0
+push constant 0
+call Screen.setColor 1
+pop temp 0
+push this 0
+push this 1
+push this 0
+push constant 23
+add
+push this 1
+push constant 11
+add
+call Screen.drawRectangle 4
+pop temp 0
+push constant 0
+return
+function Enemy.respawn 0
+push argument 0
+pop pointer 0
+push pointer 0
+call Enemy.erase 1
+pop temp 0
+push argument 1
+pop this 0
+push constant 0
+pop this 1
+push pointer 0
+call Enemy.draw 1
+pop temp 0
+push constant 0
+return
+function Enemy.getX 0
+push argument 0
+pop pointer 0
+push this 0
+return
+function Enemy.getY 0
+push argument 0
+pop pointer 0
+push this 1
+return
+function Enemy.dispose 0
+push argument 0
+pop pointer 0
+push pointer 0
+call Memory.deAlloc 1
+pop temp 0
+push constant 0
+return

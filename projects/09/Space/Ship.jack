@@ -1,0 +1,63 @@
+class Ship{
+    field int x;
+
+    constructor Ship new() {
+        let x = 246;
+        do draw();
+        return this;
+    }
+
+    method void draw(){
+        do Screen.setColor(true);
+        do Screen.drawRectangle(x + 2, 213, x + 6, 217);
+        do Screen.drawRectangle(x + 13, 213, x + 17, 217);
+        do Screen.drawRectangle(x + 7, 214, x + 12, 216);
+        do Screen.drawRectangle(x + 9, 211, x + 10, 215);
+        do Screen.drawLine(x + 3, 212, x + 5, 212);
+        do Screen.drawLine(x + 14, 212, x + 16, 212);
+        do Screen.drawLine(x + 3, 218, x + 5, 218);
+        do Screen.drawLine(x + 14, 218, x + 16, 218);
+        do Screen.drawLine(x + 8, 217, x + 11, 217);
+        do Screen.drawLine(x + 9, 218, x + 10, 218);
+        do Screen.drawLine(x + 8, 212, x + 11, 212);
+        do Screen.drawPixel(x + 4, 219);
+        do Screen.drawPixel(x + 15, 219);
+        return;
+    }
+
+    method void erase(){
+        do Screen.setColor(false);
+        do Screen.drawRectangle(x, 210, x + 19, 219);
+        return;
+    }
+
+    method void move(int keyCode){
+        if(keyCode = 130){
+            if(x < 4){
+                return;
+            }
+            do erase();
+            let x = x - 4;
+            do draw();
+        }
+        if(keyCode = 132){
+            if(x > 488){
+                return;
+            }
+            do erase();
+            let x = x + 4;
+            do draw();
+        }
+        return;
+    }
+
+    method int getX() {
+        
+        return x;
+    }
+
+    method void dispose() {
+        do Memory.deAlloc(this);
+        return;
+    }
+}

@@ -1,0 +1,279 @@
+function Math.init 2
+push constant 16
+pop static 0
+push static 0
+call Array.new 1
+pop static 1
+push constant 0
+pop local 0
+push constant 1
+pop local 1
+label L1
+push local 0
+push static 0
+lt
+not
+if-goto L2
+push static 1
+push local 0
+add
+push local 1
+pop temp 0
+pop pointer 1
+push temp 0
+pop that 0
+push local 1
+push local 1
+add
+pop local 1
+push local 0
+push constant 1
+add
+pop local 0
+goto L1
+label L2
+push constant 0
+return
+function Math.multiply 3
+push argument 0
+pop local 0
+push constant 0
+pop local 1
+push constant 0
+pop local 2
+label L1
+push local 2
+push static 0
+lt
+not
+if-goto L2
+push static 1
+push local 2
+add
+pop pointer 1
+push that 0
+push argument 1
+and
+push constant 0
+eq
+not
+not
+if-goto L3
+push local 1
+push local 0
+add
+pop local 1
+label L3
+push local 0
+push local 0
+add
+pop local 0
+push local 2
+push constant 1
+add
+pop local 2
+goto L1
+label L2
+push local 1
+return
+function Math.innerDivide 1
+push argument 1
+push argument 0
+gt
+push argument 1
+push constant 0
+lt
+or
+not
+if-goto L1
+push constant 0
+return
+label L1
+push argument 0
+push argument 1
+push argument 1
+add
+call Math.innerDivide 2
+pop local 0
+push argument 0
+push static 2
+sub
+push argument 1
+lt
+not
+if-goto L3
+push local 0
+push local 0
+add
+return
+goto L4
+label L3
+push static 2
+push argument 1
+add
+pop static 2
+push local 0
+push local 0
+add
+push constant 1
+add
+return
+label L4
+function Math.divide 1
+push constant 0
+pop static 2
+push argument 1
+push constant 0
+lt
+not
+if-goto L1
+push argument 0
+push constant 0
+lt
+not
+if-goto L3
+push constant 0
+pop local 0
+goto L4
+label L3
+push constant 1
+neg
+pop local 0
+label L4
+label L1
+push argument 0
+push constant 0
+lt
+not
+if-goto L5
+push argument 1
+push constant 0
+lt
+not
+if-goto L7
+push constant 0
+pop local 0
+goto L8
+label L7
+push constant 1
+neg
+pop local 0
+label L8
+label L5
+push argument 0
+call Math.abs 1
+pop argument 0
+push argument 1
+call Math.abs 1
+pop argument 1
+push local 0
+not
+if-goto L9
+push argument 0
+push argument 1
+call Math.innerDivide 2
+neg
+return
+label L9
+push argument 0
+push argument 1
+call Math.innerDivide 2
+return
+function Math.sqrt 3
+push constant 0
+pop local 0
+push static 0
+push constant 2
+call Math.divide 2
+push constant 1
+sub
+pop local 1
+label L1
+push local 1
+push constant 1
+neg
+gt
+not
+if-goto L2
+push local 0
+push static 1
+push local 1
+add
+pop pointer 1
+push that 0
+add
+push local 0
+push static 1
+push local 1
+add
+pop pointer 1
+push that 0
+add
+call Math.multiply 2
+pop local 2
+push local 2
+push argument 0
+gt
+not
+push local 2
+push constant 0
+gt
+and
+not
+if-goto L3
+push local 0
+push static 1
+push local 1
+add
+pop pointer 1
+push that 0
+add
+pop local 0
+label L3
+push local 1
+push constant 1
+sub
+pop local 1
+goto L1
+label L2
+push local 0
+return
+function Math.max 0
+push argument 0
+push argument 1
+gt
+not
+if-goto L1
+push argument 0
+return
+goto L2
+label L1
+push argument 1
+return
+label L2
+function Math.min 0
+push argument 0
+push argument 1
+lt
+not
+if-goto L1
+push argument 0
+return
+goto L2
+label L1
+push argument 1
+return
+label L2
+function Math.abs 0
+push argument 0
+push constant 1
+neg
+gt
+not
+if-goto L1
+push argument 0
+return
+label L1
+push argument 0
+neg
+return
